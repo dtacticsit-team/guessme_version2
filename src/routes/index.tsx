@@ -15,6 +15,9 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import world from "@/assets/home.png";
+import peace from "@/assets/peace.png";
+import money from "@/assets/mony.png";
+import feely from "@/assets/feely.png";
 import diwali from "@/assets/Diwali.png";
 import kids from "@/assets/kids 2.png";
 import light from "@/assets/light.png";
@@ -29,8 +32,14 @@ import mindmateVideo from "@/assets/mindmate.mp4";
 import puzzleVideo from "@/assets/puzzzle.mp4";
 import feelfreeVideo from "@/assets/feelfree3.mp4";
 import fellfree from "@/assets/fellfree.png";
+import peaceVideo from "@/assets/peace2.mp4";
+import moneyVideo from "@/assets/money.mp4";
+import feelyVideo from "@/assets/feely2.mp4";
 
 const stories: { title: string; image: string; url: string; video?: string }[] = [
+  { title: "PEACE", image: peace, url: "https://peace.guessme.co/", video: peaceVideo },
+  { title: "MONEY", image: money, url: "https://money.guessme.co/", video: moneyVideo },
+  { title: "FEELY", image: feely, url: "https://feely.guessme.co/", video: feelyVideo },
   { title: "FEELFREE", image: fellfree, url: "https://feelfree.guessme.co/", video: feelfreeVideo },
   { title: "BUBBLEWRAP", image: balloon, url: "https://bubblewrap.guessme.co/", video: bubblewrapVideo },
   { title: "MINDMATE", image: luna, url: "https://mindmate.guessme.co/", video: mindmateVideo },
@@ -77,8 +86,8 @@ function HomePage() {
   const isTamil = language === "TA";
   const touchStartX = useRef<number | null>(null);
   const orderedStories = [...stories.slice(storyOffset), ...stories.slice(0, storyOffset)];
-  const visibleStories = storyOffset === 8 ? orderedStories.slice(0, 1) : orderedStories.slice(0, 4);
-  const storyPages = [0, 4, Math.min(8, stories.length - 1)];
+  const visibleStories = orderedStories.slice(0, 4);
+  const storyPages = Array.from({ length: Math.ceil(stories.length / 4) }, (_, index) => index * 4);
   const storyTitle = (title: string) => {
     if (!isTamil) return title;
     const tamilTitles: Record<string, string> = {
@@ -293,19 +302,6 @@ function HomePage() {
                   </div>
                 </article>
               ))}
-              {storyOffset === 8 && (
-                <article className="story-card coming-soon-card" key="coming-soon">
-                  <div className="coming-soon-image" aria-label="Guessme coming soon">
-                    <span className="coming-soon-mark"><Sparkles size={18} /> {isTamil ? "விரைவில்" : "coming soon"}</span>
-                  </div>
-                  <div className="story-info">
-                    <h3>guessme.co</h3>
-                    <div className="story-actions">
-                      <span className="coming-soon-label">{isTamil ? "விரைவில்" : "Coming Soon"}</span>
-                    </div>
-                  </div>
-                </article>
-              )}
             </div>
             <Button variant="ghost" size="icon" className="carousel-arrow carousel-next" aria-label="Next stories" onClick={() => setStoryOffset((current) => {
               const pageIndex = storyPages.indexOf(current);
