@@ -35,8 +35,14 @@ import fellfree from "@/assets/fellfree.png";
 import peaceVideo from "@/assets/peace2.mp4";
 import moneyVideo from "@/assets/money.mp4";
 import feelyVideo from "@/assets/feely2.mp4";
+import xmasplay from "@/assets/xmasplay.webp";
 
 const stories: { title: string; image: string; url: string; video?: string }[] = [
+  {
+    title: "Xmasplay1.0",
+    image: xmasplay,
+    url: "https://xmasplay.guessme.co/",
+  },
   { title: "PEACE", image: peace, url: "https://peace.guessme.co/", video: peaceVideo },
   { title: "MONEY", image: money, url: "https://money.guessme.co/", video: moneyVideo },
   { title: "FEELY", image: feely, url: "https://feely.guessme.co/", video: feelyVideo },
