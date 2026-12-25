@@ -36,8 +36,25 @@ import peaceVideo from "@/assets/peace2.mp4";
 import moneyVideo from "@/assets/money.mp4";
 import feelyVideo from "@/assets/feely2.mp4";
 import xmasplay from "@/assets/xmasplay.webp";
+import xmas2_0 from "@/assets/xmas2.0.webp";
+import xmas2_0_ta from "@/assets/xmas2.0_ta.mp4";
+import xmas2_0_en from "@/assets/xmas2.0_en.mp4";
+import bookCricketImg from "@/assets/book_cricket.png"
+import bookCricketVid from "@/assets/book_cricket.mp4"
 
 const stories: { title: string; image: string; url: string; video?: string }[] = [
+  {
+    title: "Book Cricket",
+    image: bookCricketImg,
+    url: "https://bookcricket.guessme.co/",
+    video: bookCricketVid
+  },
+  {
+    title: "Xmasplay2.0",
+    image: xmas2_0,
+    url: "https://xmasplay2.guessme.co/",
+    video: xmas2_0_ta
+  },
   {
     title: "Xmasplay1.0",
     image: xmasplay,
@@ -294,7 +311,7 @@ function HomePage() {
                     <div className="story-actions">
                       <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-explore" aria-label={`${isTamil ? "திற" : "Open"} ${story.title}`}>{isTamil ? "திற" : "Open"} <ArrowRight size={13} /></a>
                       {story.video && <button type="button" className="story-video" aria-label={`Play ${story.title} video`} onClick={() => {
-                        if (story.video) setActiveVideo({ title: story.title, url: story.video });
+                        if (story.video) setActiveVideo({ title: story.title, url: story.title === "Xmasplay2.0" ? (isTamil ? xmas2_0_ta : xmas2_0_en) : story.video });
                       }}><Video size={13} /></button>}
                       <button
                         type="button"
@@ -328,7 +345,7 @@ function HomePage() {
                   <div className="story-actions">
                     <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-explore" aria-label={`${isTamil ? "திற" : "Open"} ${story.title}`}>{isTamil ? "திற" : "Open"} <ArrowRight size={13} /></a>
                     {story.video && <button type="button" className="story-video" aria-label={`Play ${story.title} video`} onClick={() => {
-                      if (story.video) setActiveVideo({ title: story.title, url: story.video });
+                      if (story.video) setActiveVideo({ title: story.title, url: story.title === "Xmasplay2.0" ? (isTamil ? xmas2_0_ta : xmas2_0_en) : story.video });
                     }}><Video size={13} /></button>}
                     <button
                       type="button"
