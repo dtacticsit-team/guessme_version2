@@ -97,6 +97,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const [totalVisits, setTotalVisits] = useState(15519);
   const [storyOffset, setStoryOffset] = useState(0);
   const [showAllStories, setShowAllStories] = useState(false);
   const [activeVideo, setActiveVideo] = useState<{ title: string; url: string } | null>(null);
@@ -125,6 +126,7 @@ function HomePage() {
     };
     return tamilTitles[title] ?? title;
   };
+  const recordStoryVisit = () => setTotalVisits((visits) => visits + 1);
 
   useEffect(() => {
     window.localStorage.setItem("guessme-language", language);
@@ -301,7 +303,7 @@ function HomePage() {
             <div className="story-grid story-grid-transition" key={storyOffset}>
               {visibleStories.map((story) => (
                 <article className={`story-card${story.title === "FEELFREE" ? " new-story-card" : ""}`} key={story.title}>
-                  <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-image-link" aria-label={`Explore ${story.title}`}>
+                  <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-image-link" aria-label={`Explore ${story.title}`} onClick={recordStoryVisit}>
                     <img className={story.title === "Diwali" ? "diwali-card-image" : undefined} src={story.image} alt={story.title} width={1024} height={768} loading="lazy" />
                     {story.title === "FEELFREE" && <span className="new-story-badge">NEW</span>}
                     <span className="story-play"><BookOpen size={16} /></span>
@@ -309,7 +311,7 @@ function HomePage() {
                   <div className="story-info">
                     <h3>{storyTitle(story.title)}</h3>
                     <div className="story-actions">
-                      <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-explore" aria-label={`${isTamil ? "திற" : "Open"} ${story.title}`}>{isTamil ? "திற" : "Open"} <ArrowRight size={13} /></a>
+                      <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-explore" aria-label={`${isTamil ? "திற" : "Open"} ${story.title}`} onClick={recordStoryVisit}>{isTamil ? "திற" : "Open"} <ArrowRight size={13} /></a>
                       {story.video && <button type="button" className="story-video" aria-label={`Play ${story.title} video`} onClick={() => {
                         if (story.video) setActiveVideo({ title: story.title, url: story.title === "Xmasplay2.0" ? (isTamil ? xmas2_0_ta : xmas2_0_en) : story.video });
                       }}><Video size={13} /></button>}
@@ -335,7 +337,7 @@ function HomePage() {
           {showAllStories && <div className="story-grid all-stories-grid">
             {stories.map((story) => (
               <article className={`story-card${story.title === "FEELFREE" ? " new-story-card" : ""}`} key={story.title}>
-                <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-image-link" aria-label={`Explore ${story.title}`}>
+                <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-image-link" aria-label={`Explore ${story.title}`} onClick={recordStoryVisit}>
                   <img className={story.title === "Diwali" ? "diwali-card-image" : undefined} src={story.image} alt={story.title} width={1024} height={768} loading="lazy" />
                   {story.title === "FEELFREE" && <span className="new-story-badge">NEW</span>}
                   <span className="story-play"><BookOpen size={16} /></span>
@@ -343,7 +345,7 @@ function HomePage() {
                 <div className="story-info">
                   <h3>{storyTitle(story.title)}</h3>
                   <div className="story-actions">
-                    <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-explore" aria-label={`${isTamil ? "திற" : "Open"} ${story.title}`}>{isTamil ? "திற" : "Open"} <ArrowRight size={13} /></a>
+                    <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-explore" aria-label={`${isTamil ? "திற" : "Open"} ${story.title}`} onClick={recordStoryVisit}>{isTamil ? "திற" : "Open"} <ArrowRight size={13} /></a>
                     {story.video && <button type="button" className="story-video" aria-label={`Play ${story.title} video`} onClick={() => {
                       if (story.video) setActiveVideo({ title: story.title, url: story.title === "Xmasplay2.0" ? (isTamil ? xmas2_0_ta : xmas2_0_en) : story.video });
                     }}><Video size={13} /></button>}
@@ -382,7 +384,7 @@ function HomePage() {
         </div>
         <div className="footer-visits-copy">
           <span>{language === "TA" ? "மொத்த வருகைகள்" : "Total Visits"}</span>
-          <strong>10,692</strong>
+          <strong>{totalVisits}</strong>
         </div>
         <span className="footer-visits-events">
           {language === "TA" ? "ஈடுபாட்டு நிகழ்வுகள்" : "Engagement Events"}
@@ -447,7 +449,7 @@ function HomePage() {
               </div>
               <div className="language-dialog-visits-copy">
                 <span>{language === "TA" ? "மொத்த வருகைகள்" : "Total Visits"}</span>
-                <strong>10,692</strong>
+                <strong>{totalVisits}</strong>
               </div>
               <span className="language-dialog-visits-events">
                 {language === "TA" ? "ஈடுபாட்டு நிகழ்வுகள்" : "Engagement Events"}
