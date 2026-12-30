@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import world from "@/assets/home.png";
 import peace from "@/assets/peace.png";
-import money from "@/assets/mony.png";
+import money from "@/assets/money2.webp";
 import feely from "@/assets/feely.png";
 import diwali from "@/assets/Diwali.png";
 import kids from "@/assets/kids 2.png";
@@ -41,6 +41,8 @@ import xmas2_0_ta from "@/assets/xmas2.0_ta.mp4";
 import xmas2_0_en from "@/assets/xmas2.0_en.mp4";
 import bookCricketImg from "@/assets/book_cricket.png"
 import bookCricketVid from "@/assets/book_cricket.mp4"
+import findmeImg from "@/assets/findme.png"
+import findmeVid from "@/assets/findme.mp4"
 
 const stories: { title: string; image: string; url: string; video?: string }[] = [
   {
@@ -62,6 +64,7 @@ const stories: { title: string; image: string; url: string; video?: string }[] =
   },
   { title: "PEACE", image: peace, url: "https://peace.guessme.co/", video: peaceVideo },
   { title: "MONEY", image: money, url: "https://money.guessme.co/", video: moneyVideo },
+  { title: "FIND ME", image: findmeImg, url: "https://findme.guessme.co/", video: findmeVid },
   { title: "FEELY", image: feely, url: "https://feely.guessme.co/", video: feelyVideo },
   { title: "FEELFREE", image: fellfree, url: "https://feelfree.guessme.co/", video: feelfreeVideo },
   { title: "BUBBLEWRAP", image: balloon, url: "https://bubblewrap.guessme.co/", video: bubblewrapVideo },
@@ -302,10 +305,9 @@ function HomePage() {
             })}><ArrowRight size={17} /></Button>
             <div className="story-grid story-grid-transition" key={storyOffset}>
               {visibleStories.map((story) => (
-                <article className={`story-card${story.title === "FEELFREE" ? " new-story-card" : ""}`} key={story.title}>
+                <article className="story-card" key={story.title}>
                   <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-image-link" aria-label={`Explore ${story.title}`} onClick={recordStoryVisit}>
                     <img className={story.title === "Diwali" ? "diwali-card-image" : undefined} src={story.image} alt={story.title} width={1024} height={768} loading="lazy" />
-                    {story.title === "FEELFREE" && <span className="new-story-badge">NEW</span>}
                     <span className="story-play"><BookOpen size={16} /></span>
                   </a>
                   <div className="story-info">
@@ -336,10 +338,9 @@ function HomePage() {
           {!showAllStories && <div className="carousel-dots" aria-label="Story page">{storyPages.map((pageOffset, index) => <span key={pageOffset} className={index === storyPages.indexOf(storyOffset) ? "active-dot" : ""} />)}</div>}
           {showAllStories && <div className="story-grid all-stories-grid">
             {stories.map((story) => (
-              <article className={`story-card${story.title === "FEELFREE" ? " new-story-card" : ""}`} key={story.title}>
+              <article className="story-card" key={story.title}>
                 <a href={story.url} target="_blank" rel="noopener noreferrer" className="story-image-link" aria-label={`Explore ${story.title}`} onClick={recordStoryVisit}>
                   <img className={story.title === "Diwali" ? "diwali-card-image" : undefined} src={story.image} alt={story.title} width={1024} height={768} loading="lazy" />
-                  {story.title === "FEELFREE" && <span className="new-story-badge">NEW</span>}
                   <span className="story-play"><BookOpen size={16} /></span>
                 </a>
                 <div className="story-info">
